@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scarlett Qiu — Marketing Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a18;
+    --muted: #6b6b66;
+    --accent: #C0392B;
+    --accent-light: #FDECEA;
+    --border: rgba(26,26,24,0.1);
+    --bg: #faf9f6;
+    --card: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(250,249,246,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .nav-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  section { padding: 6rem 3rem; max-width: 900px; margin: 0 auto; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: 8rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: #faf9f6;
+  }
+  .btn-primary:hover { background: #333; }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--ink); }
+
+  /* SECTION TITLES */
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 2.5rem;
+    color: var(--ink);
+  }
+
+  /* ABOUT */
+  #about { border-top: 0.5px solid var(--border); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+  }
+
+  .skills-grid {
+    display: flex; flex-direction: column; gap: 1.25rem;
+  }
+
+  .skill-group { }
+  .skill-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    font-size: 0.78rem;
+    padding: 0.25rem 0.65rem;
+    background: var(--accent-light);
+    color: #922B21;
+    border-radius: 2px;
+    font-weight: 400;
+  }
+
+  /* EXPERIENCE */
+  #experience { border-top: 0.5px solid var(--border); }
+
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .exp-meta { padding-top: 0.15rem; }
+
+  .exp-date {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+  }
+
+  .exp-company {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--accent);
+    margin-top: 0.25rem;
+  }
+
+  .exp-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+  }
+
+  .exp-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.75rem; }
+  .exp-tag {
+    font-size: 0.73rem;
+    padding: 0.2rem 0.55rem;
+    border: 0.5px solid var(--border);
+    border-radius: 2px;
+    color: var(--muted);
+  }
+
+  /* PROJECTS */
+  #projects { border-top: 0.5px solid var(--border); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: 2px;
+    padding: 1.75rem;
+    transition: border-color 0.2s;
+  }
+  .project-card:hover { border-color: var(--accent); }
+
+  .project-number {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.05rem;
+    margin-bottom: 0.6rem;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .project-desc {
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* CONTACT */
+  #contact {
+    border-top: 0.5px solid var(--border);
+    text-align: center;
+  }
+
+  #contact h2 { margin-bottom: 1rem; }
+
+  .contact-sub {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+  }
+
+  .contact-links {
+    display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+  }
+
+  .contact-link {
+    font-size: 0.85rem;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    border-top: 0.5px solid var(--border);
+  }
+
+  @media (max-width: 680px) {
+    nav { padding: 1rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-name">Scarlett Qiu</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <p class="hero-eyebrow">Marketing Analytics &amp; Growth</p>
+  <h1>Data that drives<br><em>decisions.</em></h1>
+  <p class="hero-sub">
+    I bridge marketing strategy and analytics — translating business context into data, and complex data into actionable insights. 6+ years in marketing, 3+ in analytics.
+  </p>
+  <div class="hero-cta">
+    <a href="#experience" class="btn btn-primary">View my work</a>
+    <a href="#contact" class="btn btn-outline">Get in touch</a>
+  </div>
+</section>
+
+<section id="about">
+  <p class="section-label">About</p>
+  <h2>Marketing mind,<br>analytics depth.</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I specialize in campaign performance measurement, multi-touch attribution modeling, and growth analytics — with a foundation in marketing that means I always start from the business question, not the data.</p>
+      <p>Currently at SF Fire Credit Union, where I own measurement across acquisition, engagement, and retention, building attribution models in BigQuery and dashboards in Power BI that inform executive decisions.</p>
+      <p>M.S. in Data Analytics from Northeastern University (GPA 3.98) and M.S. in International Strategic Marketing from University of Glasgow.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-label">Analytics &amp; BI</div>
+        <div class="skill-tags">
+          <span class="tag">SQL</span>
+          <span class="tag">BigQuery</span>
+          <span class="tag">Snowflake</span>
+          <span class="tag">Python</span>
+          <span class="tag">Power BI</span>
+          <span class="tag">Tableau</span>
+          <span class="tag">GA4</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-label">Attribution</div>
+        <div class="skill-tags">
+          <span class="tag">Multi-touch attribution</span>
+          <span class="tag">Funnel analysis</span>
+          <span class="tag">UTM tracking</span>
+          <span class="tag">Lifecycle analysis</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-label">Statistical Methods</div>
+        <div class="skill-tags">
+          <span class="tag">Regression modeling</span>
+          <span class="tag">Diff-in-diff</span>
+          <span class="tag">Statistical modeling</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <p class="section-label">Experience</p>
+  <h2>Where I've worked.</h2>
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-date">Jul 2023 – Present</div>
+        <div class="exp-company">SF Fire Credit Union</div>
+      </div>
+      <div>
+        <div class="exp-title">Marketing Data & Research Analyst</div>
+        <p class="exp-desc">Own measurement and reporting of core KPIs across acquisition, engagement, and retention. Built multi-touch attribution models in BigQuery using GA4 data (linear, position-based, first/last touch, time decay). Developed Power BI dashboards for executive visibility and SQL data models in Snowflake for reliable cross-team reporting. Applied regression modeling and difference-in-differences analysis to quantify marketing impact.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">BigQuery</span>
+          <span class="exp-tag">Power BI</span>
+          <span class="exp-tag">Snowflake</span>
+          <span class="exp-tag">Attribution modeling</span>
+          <span class="exp-tag">GA4</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-date">Jul – Dec 2022</div>
+        <div class="exp-company">Ahold Delhaize USA</div>
+      </div>
+      <div>
+        <div class="exp-title">Business Intelligence Developer</div>
+        <p class="exp-desc">Built Transaction Log Stream Processing solutions ingesting XML Event messages from Kafka using Scala and PySpark. Integrated data from diverse sources via Lakehouse Architecture on Databricks for BI reporting and ML applications.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Databricks</span>
+          <span class="exp-tag">PySpark</span>
+          <span class="exp-tag">Kafka</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-date">Jul 2019 – Jul 2021</div>
+        <div class="exp-company">Shorelight</div>
+      </div>
+      <div>
+        <div class="exp-title">Marketing Manager</div>
+        <p class="exp-desc">Analyzed multi-channel campaign performance across email, paid media, and offline channels, improving conversion by 10%. Built Tableau dashboards and conducted customer segmentation analysis, increasing engagement by 50%.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Tableau</span>
+          <span class="exp-tag">Segmentation</span>
+          <span class="exp-tag">Campaign analytics</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-date">2017 – 2019</div>
+        <div class="exp-company">PageGroup / Elite K12</div>
+      </div>
+      <div>
+        <div class="exp-title">Digital Marketing</div>
+        <p class="exp-desc">Executed CRM lifecycle campaigns, SEO/SEM analysis, and channel growth strategy across WeChat and LinkedIn. Contributed to ~100% growth in website traffic and 60–100% growth in digital channels.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">CRM</span>
+          <span class="exp-tag">SEO/SEM</span>
+          <span class="exp-tag">Lifecycle campaigns</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="projects">
+  <p class="section-label">Projects</p>
+  <h2>Work I'm proud of.</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-number">01</div>
+      <div class="project-title">Attribution Dashboard Automation</div>
+      <p class="project-desc">Building an automated attribution reporting workflow using Claude Code and BigQuery, designed to reduce manual overhead and surface channel performance insights on a recurring basis. Exploring AI-assisted automation to scale analytics pipelines.</p>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">02</div>
+      <div class="project-title">Prospect Journey & Funnel Optimization</div>
+      <p class="project-desc">Led 2 interns to deliver end-to-end prospect journey analysis using GA4 and BigQuery. Identified funnel drop-off points, benchmarked against competitors, and proposed targeted optimizations to improve application completion rates.</p>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">03</div>
+      <div class="project-title">Fee Strategy & Revenue Optimization</div>
+      <p class="project-desc">Applied seasonality decomposition and data mining to historical fee income data. Identified behavioral patterns, conducted competitive benchmarking, and presented projected revenue impact to executive leadership.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <p class="section-label">Contact</p>
+  <h2>Let's connect.</h2>
+  <p class="contact-sub">Open to new opportunities in marketing analytics and growth.</p>
+  <div class="contact-links">
+    <a href="mailto:qiuyuvelvet@gmail.com" class="contact-link">qiuyuvelvet@gmail.com</a>
+    <a href="tel:7656378600" class="contact-link">(765) 637-8600</a>
+    <a href="https://github.com/ScarlettQiu" class="contact-link">github.com/ScarlettQiu</a>
+    <a href="#" class="contact-link">LinkedIn</a>
+  </div>
+</section>
+
+<footer>© 2026 Scarlett Qiu</footer>
+
+</body>
+</html>
